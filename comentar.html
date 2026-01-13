@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comentar - Viajedm</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+  />
+  <style>
+    body {
+      background-color: #e5e7eb;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="mx-auto max-w-[375px] min-h-screen bg-white rounded-xl shadow-2xl border border-gray-300 overflow-hidden flex flex-col justify-between">
+
+    <!-- Encabezado superior -->
+    <header class="flex items-center bg-white px-4 py-3 justify-between border-b shadow-sm">
+      <!-- Icono perfil -->
+      <div class="text-[#141414] flex size-12 shrink-0 items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+        </svg>
+      </div>
+
+      <!-- Título -->
+      <h2 class="text-[#141414] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">DM</h2>
+
+      <!-- Botones: AI y menú -->
+      <div class="flex items-center gap-2">
+        <a href="ia.html"><button class="bg-black text-white px-3 py-1 rounded-full text-sm cursor-default opacity-50">IA</button></a>
+        <div class="relative">
+          <button
+            id="menuButton"
+            class="flex items-center justify-center rounded-full h-10 w-10 bg-transparent text-[#111518]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>
+            </svg>
+          </button>
+
+          <!-- Menú desplegable -->
+          <div
+            id="dropdownMenu"
+            class="hidden absolute top-12 right-0 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50"
+          >
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mi Cuenta</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Configuración</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Acerca de</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- 🔝 Encabezado -->
+
+
+    <!-- 📄 Publicación original -->
+    <div class="p-4 border-b border-gray-200 bg-gray-50">
+      <div class="bg-white rounded-lg p-3 shadow-sm">
+        <p class="text-sm text-gray-800">
+          <strong>@LuisTR:</strong> Línea 101 está llenísima en Av. América, no sube más gente 😓
+        </p>
+        <p class="text-xs text-gray-500 mt-1">Hace 2 min • Av. América</p>
+      </div>
+    </div>
+
+    <!-- 💬 Comentarios existentes -->
+    <div class="p-4 space-y-3 overflow-y-auto max-h-[200px]">
+      <div class="bg-gray-100 rounded-lg p-3">
+        <p class="text-sm text-gray-800"><strong>@JennyC:</strong> Gracias por avisar 🙏</p>
+        <p class="text-xs text-gray-500 mt-1">Hace 1 min</p>
+      </div>
+      <div class="bg-gray-100 rounded-lg p-3">
+        <p class="text-sm text-gray-800"><strong>@Joel99:</strong> Mejor tomar otro micro entonces 😅</p>
+        <p class="text-xs text-gray-500 mt-1">Hace 3 min</p>
+      </div>
+      <div class="bg-gray-100 rounded-lg p-3">
+        <p class="text-sm text-gray-800"><strong>@CarlaP:</strong> Yo bajé y tomé taxi por eso 🫠</p>
+        <p class="text-xs text-gray-500 mt-1">Hace 4 min</p>
+      </div>
+    </div>
+
+    <!-- 📝 Campo para comentar -->
+    <div class="p-4">
+      <label for="comentario" class="block text-sm font-medium text-gray-700 mb-2">Tu comentario</label>
+      <textarea
+        id="comentario"
+        rows="4"
+        class="w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Escribe tu respuesta aquí..."
+      ></textarea>
+    </div>
+
+    <!-- 📤 Botón para publicar -->
+    <div class="p-4 border-t border-gray-200 bg-white">
+      <button
+        onclick="enviarComentario()"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-lg transition"
+      >
+        Publicar comentario
+      </button>
+    </div>
+    <!-- Navbar inferior -->
+    <nav class="flex justify-around items-center border-t p-2 bg-white">
+      <a href="index.html" class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+        <span class="text-lg">🏠</span>
+        <span class="text-xs">Inicio</span>
+      </a>
+      <a href="rutas.html" class="flex flex-col items-center text-sm text-black font-bold">
+        <span class="text-lg">📍</span>
+        <span class="text-xs">Rutas</span>
+      </a>
+      <a href="perfil.html" class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+        <span class="text-lg">👤</span>
+        <span class="text-xs">Perfil</span>
+      </a>
+    </nav>
+  </div>
+  
+
+  <!-- 🧠 Script funcional -->
+  <script>
+    function enviarComentario() {
+      const comentario = document.getElementById("comentario").value.trim();
+      if (comentario.length === 0) {
+        alert("Por favor, escribe un comentario.");
+        return;
+      }
+
+      // Crear nuevo comentario visual
+      const nuevo = document.createElement("div");
+      nuevo.className = "bg-gray-100 rounded-lg p-3 mt-2";
+      nuevo.innerHTML = `
+        <p class="text-sm text-gray-800"><strong>@Tú:</strong> ${comentario}</p>
+        <p class="text-xs text-gray-500 mt-1">Justo ahora</p>
+      `;
+
+      // Insertar al inicio
+      const contenedor = document.querySelector(".p-4.space-y-3");
+      contenedor.prepend(nuevo);
+
+      document.getElementById("comentario").value = "";
+    }
+  </script>
+</body>
+</html>

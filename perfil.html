@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Perfil - Viajedm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f1f5f9; /* Fondo gris claro */
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="mx-auto max-w-[375px] min-h-screen bg-white rounded-xl shadow-2xl border border-gray-300 overflow-hidden">
+
+    <!-- Encabezado -->
+    <div class="flex items-center bg-white p-4 pb-2 justify-between border-b border-gray-200">
+      <div class="text-gray-800 flex size-12 shrink-0 items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+        </svg>
+      </div>
+      <h2 class="text-gray-900 text-xl font-semibold flex-1 text-center">DM</h2>
+
+      <!-- Botón IA + Menú -->
+      <div class="relative flex items-center gap-2">
+        <a href="asistente.html" class="bg-gray-900 text-white px-3 py-1 rounded-full text-sm hover:bg-gray-700 transition">IA</a>
+        <div class="relative">
+          <button id="menuButton" class="flex items-center justify-center h-10 w-10 text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>
+            </svg>
+          </button>
+          <div id="dropdownMenu" class="hidden absolute top-12 right-0 w-44 bg-white border border-gray-200 rounded-md shadow-lg z-50">
+            <a href="#" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">Mi Cuenta</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">Configuración</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-800 hover:bg-gray-100">Acerca de</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección del perfil -->
+    <div class="p-5">
+      <!-- Imagen -->
+      <div class="flex flex-col items-center gap-2 mt-2">
+        <div class="relative">
+          <img src="https://via.placeholder.com/100" alt="Perfil" class="w-24 h-24 rounded-full border-4 border-gray-200 shadow" />
+          <button class="absolute bottom-0 right-0 bg-white rounded-full p-1 border border-gray-400 hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-700" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 20h14v-2H5v2zm2-3h10l1.25-5H5.75L7 17zM6.33 6l.84 2H17l.84-2H6.33z"/>
+            </svg>
+          </button>
+        </div>
+        <p class="text-xl font-semibold text-gray-900">Juan Pérez</p>
+        <span class="text-sm text-gray-500">Estudiante - Trujillo</span>
+      </div>
+
+      <!-- Información -->
+      <div class="mt-6 space-y-4 text-gray-700">
+        <div>
+          <p class="text-xs uppercase text-gray-500">Correo</p>
+          <p class="text-base font-medium">juanperez@email.com</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase text-gray-500">Teléfono</p>
+          <p class="text-base font-medium">+51 987 654 321</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase text-gray-500">Rutas favoritas</p>
+          <p class="text-base">Micro 101, Línea 202, Ruta 33</p>
+        </div>
+      </div>
+
+      <!-- 🔧 Contenedor de botones -->
+<div class="mt-8 flex flex-col gap-4 px-4">
+  <!-- Botón Editar Perfil -->
+  <button onclick="openModal('modalEditar')" class="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-indigo-600 hover:to-blue-700 text-white font-semibold py-3 rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm hover:scale-105">
+    🖊️ Editar perfil
+  </button>
+
+  <!-- Botón Cambiar Contraseña -->
+  <button onclick="openModal('modalPassword')" class="flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-400 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-gray-900 font-semibold py-3 rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm hover:scale-105">
+    🔐 Cambiar contraseña
+  </button>
+
+  <!-- Botón Cerrar Sesión (sin modal por ahora) -->
+  <button class="flex items-center justify-center gap-2 bg-gradient-to-r from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-3 rounded-full shadow-lg transition-all duration-300 backdrop-blur-sm hover:scale-105">
+    🚪 Cerrar sesión
+  </button>
+</div>
+
+<!-- 🖊️ MODAL: Editar Perfil -->
+<div id="modalEditar" class="fixed inset-0 hidden bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-6 w-[90%] max-w-md shadow-2xl">
+    <h2 class="text-lg font-bold text-gray-800 mb-4">Editar perfil</h2>
+    <input type="text" placeholder="Nombre completo" class="w-full p-2 mb-3 border rounded-md" />
+    <input type="email" placeholder="Correo electrónico" class="w-full p-2 mb-3 border rounded-md" />
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal('modalEditar')" class="px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400">Cancelar</button>
+      <button class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔐 MODAL: Cambiar Contraseña -->
+<div id="modalPassword" class="fixed inset-0 hidden bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-6 w-[90%] max-w-md shadow-2xl">
+    <h2 class="text-lg font-bold text-gray-800 mb-4">Cambiar contraseña</h2>
+    <input type="password" placeholder="Contraseña actual" class="w-full p-2 mb-3 border rounded-md" />
+    <input type="password" placeholder="Nueva contraseña" class="w-full p-2 mb-3 border rounded-md" />
+    <input type="password" placeholder="Confirmar nueva contraseña" class="w-full p-2 mb-3 border rounded-md" />
+    <div class="flex justify-end gap-2">
+      <button onclick="closeModal('modalPassword')" class="px-4 py-2 bg-gray-300 rounded-md hover:bg-gray-400">Cancelar</button>
+      <button class="px-4 py-2 bg-yellow-500 text-white rounded-md hover:bg-yellow-600">Actualizar</button>
+    </div>
+  </div>
+</div>
+    </div>
+    <!-- Navbar inferior -->
+    <nav class="flex justify-around items-center border-t p-2 bg-white">
+      <a href="index.html" class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+        <span class="text-lg">🏠</span>
+        <span class="text-xs">Inicio</span>
+      </a>
+      <a href="rutas.html" class="flex flex-col items-center text-sm text-black font-bold">
+        <span class="text-lg">📍</span>
+        <span class="text-xs">Rutas</span>
+      </a>
+      <a href="perfil.html" class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+        <span class="text-lg">👤</span>
+        <span class="text-xs">Perfil</span>
+      </a>
+    </nav>
+  </div>
+  
+
+  <script>
+    // <!-- 🧠 Script para abrir/cerrar modales -->
+
+      function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  }
+    // Menú desplegable
+    const menuBtn = document.getElementById('menuButton');
+    const dropdown = document.getElementById('dropdownMenu');
+    menuBtn.addEventListener('click', () => {
+      dropdown.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Asistente IA - Viajedm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #e5e7eb; /* Fondo exterior gris claro */
+    }
+  </style>
+</head>
+<body>
+  <div class="mx-auto max-w-[375px] min-h-screen bg-white rounded-xl shadow-2xl border border-gray-300 overflow-hidden">
+
+    <!-- Encabezado superior -->
+    <div class="flex items-center bg-white p-4 pb-2 justify-between">
+      <!-- Ícono de perfil -->
+      <div class="text-[#141414] flex size-12 shrink-0 items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+        </svg>
+      </div>
+
+      <!-- Título -->
+      <h2 class="text-[#141414] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">DM</h2>
+
+      <!-- Botón de IA y menú -->
+      <div class="relative flex items-center gap-2">
+        <!-- Botón IA (aquí se oculta porque ya estamos en la IA) -->
+        <a href="ia.html"><button class="bg-black text-white px-3 py-1 rounded-full text-sm cursor-default opacity-50">IA</button></a>
+
+        <!-- Menú -->
+        <div class="relative">
+          <button
+            id="menuButton"
+            class="flex items-center justify-center rounded-full h-12 w-12 bg-transparent text-[#111518]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/>
+            </svg>
+          </button>
+          <div id="dropdownMenu" class="hidden absolute top-14 right-0 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mi Cuenta</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Configuración</a>
+            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Acerca de</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat IA -->
+    <div class="p-4 flex flex-col gap-4">
+      <div id="chat" class="space-y-3 max-h-80 overflow-y-auto bg-gray-100 rounded-lg p-3 text-sm text-gray-800">
+        <div class="text-left bg-white px-4 py-2 rounded-lg shadow-sm">Hola 👋 ¿En qué puedo ayudarte hoy?</div>
+      </div>
+
+      <!-- Entrada del usuario -->
+      <div class="flex items-center gap-2">
+        <input id="userInput" type="text" placeholder="¿Dónde quieres ir?"
+          class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:border-blue-400" />
+        <button onclick="enviarPregunta()"
+          class="bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800">Enviar</button>
+      </div>
+    </div>
+
+  </div>
+  <!-- Navbar fijo inferior -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[375px] bg-white border-t border-gray-200 flex justify-around items-center h-14 z-50 rounded-b-xl shadow-md">
+  <a href="index.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">🏠</span>
+    <span class="text-xs">Inicio</span>
+  </button></a>
+  <a href="rutas.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">📍</span>
+    <span class="text-xs">Rutas</span>
+  </button></a>
+  <a href="perfil.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">👤</span>
+    <span class="text-xs">Perfil</span>
+  </button></a>
+</div>
+
+  <script>
+    // Mostrar/ocultar menú
+    const menuBtn = document.getElementById('menuButton');
+    const dropdown = document.getElementById('dropdownMenu');
+    menuBtn.addEventListener('click', () => {
+      dropdown.classList.toggle('hidden');
+    });
+
+    // Chat funcional
+    function enviarPregunta() {
+      const input = document.getElementById('userInput');
+      const pregunta = input.value.trim();
+      if (!pregunta) return;
+
+      mostrarMensaje('usuario', pregunta);
+      input.value = '';
+
+      setTimeout(() => {
+        const respuesta = responder(pregunta);
+        mostrarMensaje('ia', respuesta);
+      }, 500);
+    }
+
+    function mostrarMensaje(origen, texto) {
+      const chat = document.getElementById('chat');
+      const mensaje = document.createElement('div');
+      mensaje.className = origen === 'usuario'
+        ? 'text-right text-blue-700'
+        : 'text-left bg-white px-4 py-2 rounded-lg shadow-sm';
+      mensaje.textContent = texto;
+      chat.appendChild(mensaje);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function responder(pregunta) {
+      const p = pregunta.toLowerCase();
+      if (p.includes("unt")) return "Toma la línea 303 desde Av. España, llega en 15 min.";
+      if (p.includes("real plaza")) return "Usa la ruta 202 desde Av. Larco.";
+      if (p.includes("centro")) return "Cualquier micro por Av. España te lleva al centro.";
+      return "Lo siento, no reconozco esa ruta aún. ¿Podrías especificar más?";
+    }
+  </script>
+</body>
+</html>

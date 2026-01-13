@@ -1,0 +1,250 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Plus+Jakarta+Sans%3Awght%40400%3B500%3B700%3B800"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <!-- Leaflet CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+      body {
+        background-color: #e5e7eb; /* gris claro para simular fondo exterior */
+      }
+    </style>  
+</head>
+  <body>
+    <div class="mx-auto max-w-[375px] min-h-screen bg-white rounded-xl shadow-2xl border border-gray-300 overflow-hidden">
+      <!-- Comienzo de la app dentro del marco móvil -->
+    <div
+      class="relative flex size-full min-h-screen flex-col bg-white justify-between group/design-root overflow-x-hidden"
+      style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'
+    >
+      <div>
+        <div class="flex items-center bg-white p-4 pb-2 justify-between">
+          <div class="text-[#111518] flex size-12 shrink-0 items-center" data-icon="User" data-size="24px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+              ></path>
+            </svg>
+          </div>
+          <h2 class="text-[#111518] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">DM</h2>
+
+         <!-- Botón de IA y menú con dropdown funcional -->
+<div class="relative flex items-center gap-2">
+  <!-- Botón IA -->
+  <a href="ia.html"><button
+    class="text-sm text-white bg-black rounded-full px-3 py-1 hover:bg-gray-900"
+  >
+    IA
+  </button></a>
+
+  <!-- Botón menú -->
+  <div class="relative">
+    <button
+      id="menuButton"
+      class="flex items-center justify-center rounded-full h-12 w-12 bg-transparent text-[#111518]"
+    >
+      <!-- Ícono de menú -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+        <path
+          d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"
+        ></path>
+      </svg>
+    </button>
+
+    <!-- Dropdown oculto inicialmente -->
+    <div
+      id="dropdownMenu"
+      class="hidden absolute top-14 right-0 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50"
+    >
+      <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mi Cuenta</a>
+      <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Configuración</a>
+      <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Acerca de</a>
+    </div>
+  </div>
+</div>
+
+
+        </div>
+        <div id="map" class="w-full h-64 rounded-xl">
+        <div class="flex px-4 py-3">
+  <div id="map" class="w-full aspect-video rounded-xl"></div>
+</div>
+</div>
+
+<h3 id="textoAlerta" class="text-[#111518] text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">
+  El bus llega en 3 minutos
+</h3>
+
+        <div class="pb-3">
+          <div class="flex border-b border-[#dce1e5] px-4 gap-8">
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-[#111518] text-[#111518] pb-[13px] pt-4" href="#">
+              <p class="text-[#111518] text-sm font-bold leading-normal tracking-[0.015em]">Autobuses</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#637888] pb-[13px] pt-4" href="events.html">
+              <p class="text-[#637888] text-sm font-bold leading-normal tracking-[0.015em]">Eventos Locales</p>
+            </a>
+            <a class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#637888] pb-[13px] pt-4" href="social.html">
+              <p class="text-[#637888] text-sm font-bold leading-normal tracking-[0.015em]">Social</p>
+            </a>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-stretch justify-between gap-4 rounded-xl">
+            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+              <p class="text-[#637888] text-sm font-normal leading-normal">Rutas cercanas</p>
+              <p class="text-[#111518] text-base font-bold leading-tight">Ruta 101</p>
+              <p class="text-[#637888] text-sm font-normal leading-normal">Av. América Sur - Av. Mansiche</p>
+            </div>
+            <div
+              class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCCeU8uq3seSBeolakB-0u9LhcLrMGv8bFuvgqwhfIFcVQYgs-bfaDXUjhW9LHU33yNOtbFmW2vP-QILJVdqCPhZM_HHoAt2NiOf_cCdD4sTRTXpTQtjlsKnyf8pynLkKYd1qwL46OwgSwSiV3qBMSXyoGLQ1Qm1xnBsAeTUPPZzgh1DDcU1F6apSyxQQKnj0QSDKpnCs2Nr8-x3ZH99tNSka7lRsTjtWzvcyrwsl_1DLlwMaf027rsgvDKV4U6eD_0pPqsGAB0xgs");'
+            ></div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-stretch justify-between gap-4 rounded-xl">
+            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+              <p class="text-[#637888] text-sm font-normal leading-normal">Micros favoritos</p>
+              <p class="text-[#111518] text-base font-bold leading-tight">Micro 202</p>
+              <p class="text-[#637888] text-sm font-normal leading-normal">Av. Larco - Av. España</p>
+            </div>
+            <div
+              class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQoru9HiXmOKkUD6jArQtLTWZUX8QrFbjP2CRAk-NyhemBbSuADfLsaos7LJcttoXJO61ztob-92eNBDAmQY0w4flspiRvrWv_V4dyeREf668CpIP9p-uQupfo3h7LX5S33Zi2BNJDU7yH5-S5eyP8JpWZLv0mp7-Lwn5JkDp87An9LdhwtYyxTcm7jT_aJPG7aKLA4s7qbkXi88AgUE8iY0w-AkSyj2HBdPvijMU753iGwqgqDeDnpmgIkGm1EutHSdDSOPK3bCk");'
+            ></div>
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex items-stretch justify-between gap-4 rounded-xl">
+            <div class="flex flex-col gap-1 flex-[2_2_0px]">
+              <p class="text-[#637888] text-sm font-normal leading-normal">Próximas llegadas</p>
+              <p class="text-[#111518] text-base font-bold leading-tight">Bus 303</p>
+              <p class="text-[#637888] text-sm font-normal leading-normal">Av. Los Incas - Av. Pumacahua</p>
+            </div>
+            <div
+              class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex-1"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBx9sv9h9zdXGKo450qj5tvLBa_-cQYsC1XrWHsAhADgG3jrRI_pHJMuDmhE3m9eu2ZcyEL17sZxgjtduR5mI2-08sWB2y3XpjVPsG9OnQYohq716Q8FYr5lagH9CBLAVsGGuYVDMOlpEjXamqBulbwy_FwYW6qRYkuWL6HrFJbA8LRP7bsAnz7vUuletPGA4sTp7TGrBx4C2N-KWKMmwj-xg-Ewl4VzJtoxezcMTsy0hwGltvfHlTXzevHoaWvrDs7srylIAkEKDc");'
+            ></div>
+          </div>
+        </div>
+        
+      </div>
+      <div><div class="h-20 bg-white"></div></div>
+    </div>
+    </div>
+    <!-- Navbar fijo inferior -->
+<div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-[375px] bg-white border-t border-gray-200 flex justify-around items-center h-14 z-50 rounded-b-xl shadow-md">
+  <a href="index.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">🏠</span>
+    <span class="text-xs">Inicio</span>
+  </button></a>
+  <a href="rutas.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">📍</span>
+    <span class="text-xs">Rutas</span>
+  </button></a>
+  <a href="perfil.html"><button class="flex flex-col items-center text-sm text-gray-700 hover:text-black">
+    <span class="text-lg">👤</span>
+    <span class="text-xs">Perfil</span>
+  </button></a>
+</div>
+  <script src="scrip.js"></script>
+<script>
+  const mensajes = [
+    "El bus llega en 3 minutos",
+    "La ruta 202 tiene un retraso de 7 minutos",
+    "El micro 303 acaba de pasar",
+    "Tráfico pesado cerca de UPN",
+    "Quedan pocos asientos en la Ruta 101"
+  ];
+
+  let indice = 0;
+  const elementoTexto = document.getElementById("textoAlerta");
+
+  setInterval(() => {
+    indice = (indice + 1) % mensajes.length;
+    elementoTexto.textContent = mensajes[indice];
+  }, 5000); // Cambia cada 5 segundos
+
+
+     document.addEventListener("DOMContentLoaded", function () {
+    const trujilloCentro = [-8.1115, -79.0288];
+
+    const map = L.map('map').setView(trujilloCentro, 13);
+
+    // Base de mapa
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Mostrar ubicación del usuario
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(position => {
+        const coords = [position.coords.latitude, position.coords.longitude];
+        L.marker(coords).addTo(map).bindPopup("Tu ubicación").openPopup();
+      });
+    }
+
+    // RUTA 101: América Sur - Mansiche
+    const ruta101 = [
+      [-8.1215, -79.0330], // América Sur
+      [-8.1155, -79.0300],
+      [-8.1120, -79.0285],
+      [-8.1060, -79.0240]  // Mansiche
+    ];
+    L.polyline(ruta101, { color: 'blue', weight: 4 }).addTo(map).bindPopup("Ruta 101");
+
+    // RUTA 202: Larco - España
+    const ruta202 = [
+      [-8.1190, -79.0400], // Av. Larco
+      [-8.1140, -79.0360],
+      [-8.1100, -79.0300],
+      [-8.1065, -79.0250]  // Av. España
+    ];
+    L.polyline(ruta202, { color: 'green', weight: 4 }).addTo(map).bindPopup("Ruta 202");
+
+    // RUTA 303: Av. Perú - UPN
+    const ruta303 = [
+      [-8.1110, -79.0450], // Av. Perú
+      [-8.1090, -79.0380],
+      [-8.1060, -79.0320],
+      [-8.1015, -79.0260]  // UPN Trujillo
+    ];
+    L.polyline(ruta303, { color: 'red', weight: 4 }).addTo(map).bindPopup("Ruta 303");
+
+    // RUTA 404: Terminal Terrestre - Av. Fátima
+    const ruta404 = [
+      [-8.1235, -79.0320], // Terminal Terrestre
+      [-8.1180, -79.0280],
+      [-8.1150, -79.0235],
+      [-8.1110, -79.0200]  // Fátima
+    ];
+    L.polyline(ruta404, { color: 'purple', weight: 4 }).addTo(map).bindPopup("Ruta 404");
+
+    // RUTA 505: Urb. Primavera - Centro Cívico
+    const ruta505 = [
+      [-8.1155, -79.0450], // Primavera
+      [-8.1110, -79.0390],
+      [-8.1075, -79.0350],
+      [-8.1040, -79.0300]  // Centro Cívico
+    ];
+    L.polyline(ruta505, { color: 'orange', weight: 4 }).addTo(map).bindPopup("Ruta 505");
+  });
+</script>
+
+  </body>
+</html>
